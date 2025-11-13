@@ -1,0 +1,6 @@
+services:
+  jsmtfg:
+    build: ./app_mia
+    ports:
+      - "8081:8081"
+
