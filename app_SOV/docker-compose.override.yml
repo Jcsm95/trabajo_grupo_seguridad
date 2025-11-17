@@ -1,0 +1,28 @@
+
+version: '3.8'
+services:
+  proxy:
+    image: nginx:stable-alpine
+    container_name: proxy_local
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "80:80"         # accedes por http://localhost/...
+    networks:
+      - localnet
+    restart: unless-stopped
+
+  yra0005:
+    build: ./apps/yra0005
+    container_name: yra0005_app
+    ports:
+      - "8082:8082"   # expone tu app también en http://localhost:8082 (pedido por ti)
+    networks:
+      - localnet
+    restart: unless-stopped
+
+networks:
+  localnet:
+    driver: bridge
+
+    
