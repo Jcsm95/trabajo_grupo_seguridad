@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  app:
+    build: ./app
+    container_name: email_app
+    networks:
+      - webnet
+
+  nginx:
+    image: nginx:latest
+    container_name: email_nginx
+    ports:
+      - "8081:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - webnet
+
+networks:
+  webnet:
