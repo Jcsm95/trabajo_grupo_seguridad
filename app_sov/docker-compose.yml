@@ -1,0 +1,54 @@
+services:
+
+  jsm0058:
+    build: ./jsm0058
+    container_name: jsm0058
+    expose:
+      - "8081"
+    networks:
+      - webnet
+
+  nrj0005:
+    build: ./nrj0005
+    container_name: nrj0005
+    expose:
+      - "8081"
+    networks:
+      - webnet
+
+  yra0005:
+    build: ./yra0005
+    container_name: yra0005
+    expose:
+      - "8081"
+    networks:
+      - webnet
+
+  sov0002:
+    build: ./sov0002
+    container_name: sov0002
+    expose:
+      - "8081"
+    networks:
+      - webnet
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/ngin.conf.d/default.conf:ro
+    depends_on:
+      - jsm0058
+      - nrj0005
+      - yra0005
+      - sov0002
+    networks:
+      - webnet
+
+networks:
+  webnet:
+
+
+    
