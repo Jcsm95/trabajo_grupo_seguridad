@@ -1,6 +1,38 @@
 services:
-  jsmtfg:
-    build: ./app_mia
-    ports:
-      - "8081:8081"
 
+  jsm0058:
+    build: ./app_mia
+    container_name: app_jsm0058
+    expose:
+      - "8080"
+
+  nrj0005:
+    build: ./app_nrj0005
+    container_name: app_nrj0005
+    expose:
+      - "8080"
+
+  yra0005:
+    build: ./app_yra0005
+    container_name: app_yra0005
+    expose:
+      - "8080"
+
+  sov:
+    build: ./app_SOV
+    container_name: app_sov
+    expose:
+      - "8080"
+
+  nginx:
+    image: nginx:alpine
+    container_name: team_proxy
+    ports:
+      - "8081:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - jsm0058
+      - nrj0005
+      - yra0005
+      - sov
