@@ -1,36 +1,41 @@
 services:
-
   jsm0058:
-    build: ./app_mia
+    build: ./app_jsm0058
     container_name: app_jsm0058
-    expose:
-      - "8080"
+    ports:
+      - "8081:8081"
+    environment:
+      - SECRET=jsm0058secret
 
   nrj0005:
-    build: ./app_nrj0005
+    build: ./app_nrj0005/app
     container_name: app_nrj0005
-    expose:
-      - "8080"
+    ports:
+      - "8082:8080"
+    environment:
+      - SECRET=nrj0005secret
 
   yra0005:
-    build: ./app_yra0005
+    build: ./app_yra0005/apps/yra0005
     container_name: app_yra0005
-    expose:
-      - "8080"
+    ports:
+      - "8083:8080"
+    environment:
+      - SECRET=yra0005secret
 
   sov:
-    build: ./app_SOV
+    build: ./app_sov/apps/yra0005  # Cambiado a app.py correcta
     container_name: app_sov
-    expose:
-      - "8080"
+    ports:
+      - "8084:8081"
+    environment:
+      - SECRET=sovsecret
 
   nginx:
-    image: nginx:alpine
-    container_name: team_proxy
+    build: ./nginx
+    container_name: nginx_proxy
     ports:
-      - "8081:80"
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - "8080:80"
     depends_on:
       - jsm0058
       - nrj0005
